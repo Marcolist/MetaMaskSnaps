@@ -18,22 +18,23 @@ import type {
 
 /**
  * Network configurations for Solaxy.
+ * Official RPC endpoints and network information from https://wiki.solaxy.io
  */
 const NETWORKS: Record<string, NetworkConfig> = {
   mainnet: {
     name: 'Solaxy Mainnet',
-    rpcUrl: 'https://rpc.solaxy.io',
+    rpcUrl: 'https://mainnet.rpc.solaxy.io',
     chainId: '0x534f4c58', // SOLX in hex
+    explorerUrl: 'https://explorer.solaxy.io',
+    bridgeUrl: 'https://bridge.solaxy.io',
   },
   testnet: {
     name: 'Solaxy Testnet',
-    rpcUrl: 'https://testnet-rpc.solaxy.io',
+    rpcUrl: 'https://testnet.rpc.solaxy.io',
     chainId: '0x534f4c58_TEST',
-  },
-  devnet: {
-    name: 'Solaxy Devnet',
-    rpcUrl: 'https://devnet-rpc.solaxy.io',
-    chainId: '0x534f4c58_DEV',
+    explorerUrl: 'https://explorer.solaxy.io',
+    bridgeUrl: 'https://bridge.solaxy.io',
+    faucetUrl: 'https://faucet.solaxy.io',
   },
 };
 
@@ -79,7 +80,12 @@ async function connectAccount(network: string = 'mainnet') {
         heading('Connected to Solaxy'),
         divider(),
         text(`Network: ${networkConfig.name}`),
+        text(`RPC: ${networkConfig.rpcUrl}`),
         text(`Account: ${account}`),
+        divider(),
+        text(`Explorer: ${networkConfig.explorerUrl}`),
+        text(`Bridge: ${networkConfig.bridgeUrl}`),
+        ...(networkConfig.faucetUrl ? [text(`Faucet: ${networkConfig.faucetUrl}`)] : []),
         divider(),
         text(
           'You can now use Solaxy Layer 2 for fast and affordable Solana transactions.',

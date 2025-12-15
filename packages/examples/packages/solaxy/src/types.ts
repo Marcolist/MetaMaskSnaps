@@ -65,4 +65,7 @@ export type NetworkConfig = {
   name: string;
   rpcUrl: string;
   chainId: string;
+  explorerUrl: string;
+  bridgeUrl: string;
+  faucetUrl?: string;
 };

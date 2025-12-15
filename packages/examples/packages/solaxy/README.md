@@ -37,7 +37,7 @@ const account = await window.ethereum.request({
     request: {
       method: 'connect',
       params: {
-        network: 'mainnet' // or 'testnet', 'devnet'
+        network: 'mainnet' // or 'testnet'
       }
     }
   }
@@ -118,9 +118,18 @@ const info = await window.ethereum.request({
 
 ## Supported Networks
 
-- **Mainnet**: Production Solaxy network
-- **Testnet**: Testing environment
-- **Devnet**: Development environment
+### Mainnet
+- **RPC**: https://mainnet.rpc.solaxy.io
+- **Explorer**: https://explorer.solaxy.io
+- **Bridge**: https://bridge.solaxy.io
+
+### Testnet
+- **RPC**: https://testnet.rpc.solaxy.io
+- **Explorer**: https://explorer.solaxy.io
+- **Bridge**: https://bridge.solaxy.io
+- **Faucet**: https://faucet.solaxy.io
+
+For more information, visit the [Solaxy Wiki](https://wiki.solaxy.io)
 
 ## Permissions
 
@@ -157,8 +166,11 @@ yarn lint
 ## Resources
 
 - [Solaxy Official Website](https://solaxy.io/)
+- [Solaxy Wiki](https://wiki.solaxy.io/)
+- [Solaxy Explorer](https://explorer.solaxy.io/)
+- [Solaxy Bridge](https://bridge.solaxy.io/)
+- [Testnet Faucet](https://faucet.solaxy.io/)
 - [MetaMask Snaps Documentation](https://docs.metamask.io/snaps/)
-- [Solaxy Documentation](https://docs.solaxy.io/)
 
 ## License
 
