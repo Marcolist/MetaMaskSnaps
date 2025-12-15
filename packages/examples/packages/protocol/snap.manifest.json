@@ -21,6 +21,9 @@
       "scopes": {
         "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1": {
           "methods": ["getBlockHeight", "getGenesisHash"]
+        },
+        "solana:SOLAXY00000000000000000000000000": {
+          "methods": ["getVersion", "getBalance", "getBlockHeight", "getGenesisHash"]
         }
       }
     },

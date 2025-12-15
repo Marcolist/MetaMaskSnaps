@@ -92,6 +92,70 @@ export const MOCK_SOLANA_SNAP_PERMISSIONS: Record<
   },
 };
 
+// TODO: Replace with actual Solaxy mainnet genesis hash (first 32 chars)
+// Get from: curl -X POST https://mainnet.rpc.solaxy.io -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"getGenesisHash","id":1}'
+export const SOLAXY_CAIP2 =
+  'solana:SOLAXY00000000000000000000000000' as CaipChainId;
+export const SOLAXY_CONNECTED_ACCOUNTS = [
+  `solana:SOLAXY00000000000000000000000000:7S3P4HxJpyyigGzodYwHtCxZyUQe9JiBMHyRWXArAaKv`,
+] as CaipAccountId[];
+
+export const MOCK_SOLAXY_ACCOUNTS = [
+  {
+    address: '7S3P4HxJpyyigGzodYwHtCxZyUQe9JiBMHyRWXArAaKv',
+    id: 'f2a3b4c5-9d8e-4f7a-b6c5-7d8e9f0a1b2c',
+    metadata: {
+      importTime: 1729154128900,
+      keyring: { type: 'Snap Keyring' },
+      lastSelected: 1729154128902,
+      name: 'Solaxy Account',
+      snap: {
+        enabled: true,
+        id: MOCK_SNAP_ID,
+        name: 'Solaxy',
+      },
+    },
+    methods: ['signAndSendTransaction', 'signTransaction'],
+    options: { index: 0, scope: SOLAXY_CAIP2 },
+    type: 'solana:data-account',
+    scopes: [],
+  },
+];
+
+export const MOCK_SOLAXY_SNAP_PERMISSIONS: Record<
+  string,
+  PermissionConstraint
+> = {
+  [SnapEndowments.Keyring]: {
+    caveats: [
+      {
+        type: SnapCaveatType.KeyringOrigin,
+        value: { allowedOrigins: [] },
+      },
+    ],
+    date: 1664187844588,
+    id: 'solaxy_keyring_permission_id',
+    invoker: MOCK_SNAP_ID,
+    parentCapability: SnapEndowments.Keyring,
+  },
+  [SnapEndowments.Protocol]: {
+    caveats: [
+      {
+        type: SnapCaveatType.ProtocolSnapScopes,
+        value: {
+          [SOLAXY_CAIP2]: {
+            methods: ['getVersion', 'getBalance', 'getBlockHeight'],
+          },
+        },
+      },
+    ],
+    date: 1664187844588,
+    id: 'solaxy_protocol_permission_id',
+    invoker: MOCK_SNAP_ID,
+    parentCapability: SnapEndowments.Protocol,
+  },
+};
+
 type MockSnapKeyring = {
   submitRequest: (request: unknown) => Promise<Json>;
   resolveAccountAddress: (

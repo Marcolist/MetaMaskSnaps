@@ -51,12 +51,17 @@ export const DEFAULT_ACCOUNTS: SimulationAccount[] = [
       'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp',
       'solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1',
       'solana:4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z',
+      // TODO: Replace with actual Solaxy genesis hash (first 32 chars)
+      // Get from: curl -X POST https://mainnet.rpc.solaxy.io -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"getGenesisHash","id":1}'
+      'solana:SOLAXY00000000000000000000000000',
     ],
     selected: true,
     owned: true,
     assets: [
       'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp/slip44:501',
       'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp/token:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
+      // Solaxy mainnet native token (using SLIP-44 coin type 501 for SVM)
+      'solana:SOLAXY00000000000000000000000000/slip44:501',
     ],
   },
 ];
@@ -71,4 +76,8 @@ export const DEFAULT_ASSETS = {
       name: 'USDC',
       symbol: 'USDC',
     },
+  'solana:SOLAXY00000000000000000000000000/slip44:501': {
+    name: 'Solaxy',
+    symbol: 'SOLX',
+  },
 };
